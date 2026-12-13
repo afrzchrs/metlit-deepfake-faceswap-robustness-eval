@@ -1,0 +1,33 @@
+experiment:
+  run_id: "baseline_rq1_rq2_v1"
+  seeds: [42, 123, 2025, 3407, 2026]
+  deterministic: true
+
+data:
+  internal_dataset: "FF++_C23"
+  internal_subsets: ["real", "DeepFakes", "FaceSwap"]
+  external_datasets: ["Celeb-DF-v2", "DFDCP"]
+  split_ratio: [0.70, 0.15, 0.15]
+  frames_per_video: 16
+  input_size: [224, 224]
+  manifest_path: "data/manifests/manifest_split.csv"
+  exclusion_log_path: "data/manifests/exclusion_log.csv"
+
+models:
+  candidates: ["xception", "efficientnet_b4", "mesonet"]
+  pretrained: true
+  num_classes: 1
+
+degradations:
+  # Placeholder levels to be locked after pilot testing (applied post-split only on test copies)
+  downsampling: [112, 64]
+  jpeg_compression: [50, 25]
+  gaussian_blur: [3, 7]
+  gaussian_noise: [0.03, 0.08]
+
+evaluation:
+  paths: ["frame_level", "video_level"]
+  bootstrap_iterations: 1000
+  confidence_level: 0.95
+  wilcoxon_alpha: 0.05
+  output_dir: "results"

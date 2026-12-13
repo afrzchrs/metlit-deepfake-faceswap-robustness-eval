@@ -1,0 +1,38 @@
+experiment:
+  run_id: "finetune_rq3_v1"
+  seeds: [42, 123, 2025, 3407, 2026]
+  deterministic: true
+
+data:
+  internal_dataset: "FF++_C23"
+  internal_subsets: ["real", "DeepFakes", "FaceSwap"]
+  external_datasets: ["Celeb-DF-v2", "DFDCP"]
+  split_ratio: [0.70, 0.15, 0.15]
+  frames_per_video: 16
+  input_size: [224, 224]
+  manifest_path: "data/manifests/manifest_split.csv"
+  exclusion_log_path: "data/manifests/exclusion_log.csv"
+
+models:
+  candidates: ["xception", "efficientnet_b4", "mesonet"]
+  selected_model: "xception"
+  pretrained: true
+  num_classes: 1
+
+degradations:
+  downsampling: [112, 64]
+  jpeg_compression: [50, 25]
+  gaussian_blur: [3, 7]
+  gaussian_noise: [0.03, 0.08]
+
+training:
+  optimizer: "AdamW"
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 32
+  epochs: 15
+  early_stopping_patience: 3
+  # Set false for control group, true for degradation-augmented experiment group
+  use_degradation_aug: false
+  selection_split: "validation"
+  checkpoint_dir: "checkpoints"

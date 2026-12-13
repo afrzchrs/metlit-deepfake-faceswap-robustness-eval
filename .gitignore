@@ -1,0 +1,35 @@
+# Raw & processed media (PII & license protection)
+data/raw/
+data/processed_frames/
+
+# Video & image files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.jpg
+*.jpeg
+*.png
+
+# Model weights & checkpoints
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.h5
+
+# Experiment outputs (keep .gitkeep)
+results/*.csv
+results/*.json
+results/*.png
+!results/.gitkeep
+
+# Python & environment artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
